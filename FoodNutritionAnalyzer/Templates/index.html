@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriSmart | Smart Nutrition</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        🥗 NutriSmart
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/categories">
+            Food Library
+        </a>
+
+        <a href="/bmi">
+            BMI Calculator
+        </a>
+
+        <a href="/login">
+            Login
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+
+
+<!-- HERO SECTION -->
+
+
+<section class="hero">
+
+
+    <div class="hero-content">
+
+
+        <h1>
+            Eat Better.<br>
+            Live Healthier.
+        </h1>
+
+
+        <p>
+            Understand your food, track nutrition,
+            and discover healthier choices with NutriSmart.
+        </p>
+
+
+
+        <form action="/" method="POST">
+
+
+            <input 
+                type="text"
+                name="food"
+                placeholder="Enter a food (example: pizza)"
+                required
+                style="
+                padding:15px 25px;
+                width:300px;
+                border-radius:30px;
+                border:none;
+                font-size:16px;
+                margin-right:10px;
+                "
+            >
+
+
+            <button class="btn" type="submit">
+
+                Check Nutrition 🥗
+
+            </button>
+
+
+        </form>
+
+
+        <br>
+
+
+        <a href="/bmi" class="btn">
+
+            📏 Calculate Your BMI
+
+        </a>
+
+
+    </div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- QUICK STATS -->
+
+
+<section class="container">
+
+
+<div class="features">
+
+
+    <div class="card">
+
+
+        <h2>
+            🔥 500+
+        </h2>
+
+
+        <p>
+            Foods Analyzed
+        </p>
+
+
+    </div>
+
+
+
+
+
+    <div class="card">
+
+
+        <h2>
+            💪 100+
+        </h2>
+
+
+        <p>
+            Nutrition Profiles
+        </p>
+
+
+    </div>
+
+
+
+
+
+
+    <div class="card">
+
+
+        <h2>
+            ❤️ 85%
+        </h2>
+
+
+        <p>
+            Average Health Score
+        </p>
+
+
+    </div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- FEATURES -->
+
+
+<section class="container">
+
+
+<h1 style="text-align:center; margin-bottom:40px;">
+
+NutriSmart Features
+
+</h1>
+
+
+
+<div class="features">
+
+
+
+<div class="card">
+
+
+<h2>
+🥗
+</h2>
+
+
+<h3>
+Food Analysis
+</h3>
+
+
+<p>
+Analyze calories, protein, carbs, fats, and health scores.
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+📏
+</h2>
+
+
+<h3>
+BMI Calculator
+</h3>
+
+
+<p>
+Calculate your BMI and receive personalized health guidance.
+</p>
+
+
+<a href="/bmi" class="feature-button">
+
+Try BMI Calculator
+
+</a>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+🍽️
+</h2>
+
+
+<h3>
+Healthy Alternatives
+</h3>
+
+
+<p>
+Discover better meal choices and nutrition improvements.
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- HOW IT WORKS -->
+
+
+<section class="container">
+
+
+<h1 style="text-align:center; margin-bottom:40px;">
+
+How NutriSmart Works
+
+</h1>
+
+
+
+<div class="features">
+
+
+
+<div class="card">
+
+
+<h2>
+1️⃣
+</h2>
+
+
+<h3>
+Enter Food
+</h3>
+
+
+<p>
+Tell us what you ate or what you are planning to eat.
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+2️⃣
+</h2>
+
+
+<h3>
+Get Nutrition
+</h3>
+
+
+<p>
+View calories, protein, carbs, fats, and health information.
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+3️⃣
+</h2>
+
+
+<h3>
+Improve Choices
+</h3>
+
+
+<p>
+Discover healthier alternatives and recommendations.
+</p>
+
+
+</div>
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+<!-- POPULAR FOODS -->
+
+
+<section class="container">
+
+
+<h1 style="text-align:center; margin-bottom:40px;">
+
+Popular Healthy Foods
+
+</h1>
+
+
+
+
+
+<div class="food-grid">
+
+
+
+<a href="/result/apple" class="food-card">
+
+
+<img src="/static/images/apple.jpg">
+
+
+<h3>
+Apple
+</h3>
+
+
+<p>
+Fresh and nutrient rich snack
+</p>
+
+
+</a>
+
+
+
+
+
+
+<a href="/result/chicken" class="food-card">
+
+
+<img src="/static/images/chicken.jpg">
+
+
+<h3>
+Chicken
+</h3>
+
+
+<p>
+High protein meal choice
+</p>
+
+
+</a>
+
+
+
+
+
+
+
+<a href="/result/broccoli" class="food-card">
+
+
+<img src="/static/images/broccoli.jpg">
+
+
+<h3>
+Broccoli
+</h3>
+
+
+<p>
+Packed with vitamins
+</p>
+
+
+</a>
+
+
+
+
+
+
+
+<a href="/result/salmon" class="food-card">
+
+
+<img src="/static/images/salmon.jpg">
+
+
+<h3>
+Salmon
+</h3>
+
+
+<p>
+Healthy fats and protein
+</p>
+
+
+</a>
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- CALL TO ACTION -->
+
+
+<section class="hero" style="min-height:300px;">
+
+
+<div class="hero-content">
+
+
+<h1>
+Ready to Eat Smarter?
+</h1>
+
+
+<p>
+Start understanding your nutrition today.
+</p>
+
+
+
+
+<a href="/" class="btn">
+
+Check Nutrition 🥗
+
+</a>
+
+
+<br><br>
+
+
+<a href="/bmi" class="btn">
+
+📏 Check BMI
+
+</a>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<footer>
+
+
+<p>
+© 2026 NutriSmart | Smart Eating Made Simple
+</p>
+
+
+</footer>
+
+
+
+
+
+</body>
+
+</html>

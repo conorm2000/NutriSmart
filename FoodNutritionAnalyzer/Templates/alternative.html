@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+
+
+{% block title %}
+
+NutriSmart Healthy Alternative
+
+{% endblock %}
+
+
+
+
+
+{% block content %}
+
+
+<section class="result-page">
+
+
+
+<div class="food-header">
+
+
+<div class="food-title">
+
+
+<h1>
+🥗 Healthier Choice
+</h1>
+
+
+<h2>
+{{ alternative.alternative }}
+</h2>
+
+
+
+<div class="health-score">
+
+⭐ New Health Score:
+
+<strong>
+{{ alternative.score }}
+</strong>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="info-grid">
+
+
+
+<div class="info-card">
+
+
+<h2>
+🔄 Improvements
+</h2>
+
+
+<ul>
+
+{% for item in alternative.improvements %}
+
+<li>
+{{ item }}
+</li>
+
+{% endfor %}
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+<div class="info-card">
+
+
+<h2>
+🥘 Ingredients
+</h2>
+
+
+<ul>
+
+{% for item in alternative.ingredients %}
+
+<li>
+{{ item }}
+</li>
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+<div class="info-card">
+
+
+<h2>
+👨‍🍳 Preparation
+</h2>
+
+
+<ul>
+
+
+{% for item in alternative.instructions %}
+
+
+<li>
+{{ item }}
+</li>
+
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<div class="back-button">
+
+
+<a href="/">
+
+🔍 Analyze Another Food
+
+</a>
+
+
+</div>
+
+
+
+
+</section>
+
+
+{% endblock %}

@@ -1,0 +1,12 @@
+[
+    {
+        "username": "test",
+        "email": "test@test.com",
+        "password": "1234",
+        "bio": "Healthy food creator",
+        "profile_image": "/static/images/default_profile.png",
+        "followers": 0,
+        "following": 0,
+        "posts": []
+    }
+]

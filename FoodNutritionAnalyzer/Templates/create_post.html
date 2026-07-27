@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+<div class="post-container">
+
+
+<h1>
+Create Your Meal 🍽️
+</h1>
+
+
+<form method="POST" enctype="multipart/form-data">
+
+
+<label>
+Meal Name
+</label>
+
+<input 
+type="text"
+name="name"
+placeholder="Example: Protein Chicken Bowl"
+required>
+
+
+
+<label>
+Description
+</label>
+
+<textarea
+name="description"
+placeholder="Tell people about your meal">
+</textarea>
+
+
+
+
+<label>
+Ingredients
+</label>
+
+<textarea
+name="ingredients"
+placeholder="Chicken, rice, avocado">
+</textarea>
+
+
+
+
+<label>
+Calories
+</label>
+
+<input
+type="text"
+name="calories"
+placeholder="650 kcal">
+
+
+
+
+<label>
+Protein
+</label>
+
+<input
+type="text"
+name="protein"
+placeholder="45g">
+
+
+
+
+<label>
+Carbs
+</label>
+
+<input
+type="text"
+name="carbs"
+placeholder="60g">
+
+
+
+
+<label>
+Fat
+</label>
+
+<input
+type="text"
+name="fat"
+placeholder="18g">
+
+
+
+
+<label>
+Preparation Instructions
+</label>
+
+
+<textarea
+name="instructions"
+placeholder="Step 1: Cook chicken&#10;Step 2: Prepare rice">
+</textarea>
+
+
+
+
+<label>
+Upload Meal Picture
+</label>
+
+<input
+type="file"
+name="image">
+
+
+
+<button type="submit">
+Post Meal 🚀
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+{% endblock %}

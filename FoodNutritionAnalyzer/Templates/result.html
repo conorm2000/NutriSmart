@@ -1,0 +1,571 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+NutriSmart - Nutrition Results
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<section class="result-page">
+
+
+<!-- FOOD HEADER -->
+
+<div class="result-hero">
+
+
+    <div class="food-image-container">
+
+        <img 
+        src="{{ nutrition.image }}"
+        class="result-food-image">
+
+    </div>
+
+
+
+    <div class="result-title">
+
+
+        <h1>
+            {{ nutrition.name }}
+        </h1>
+
+
+        <p>
+            Nutrition Overview
+        </p>
+
+
+
+        <!-- HEALTH SCORE -->
+
+
+        <div class="score-container">
+
+
+            <div class="score-circle"
+            style="--score: {{ nutrition.score }}%">
+
+
+                <div class="score-number">
+
+                    {{ nutrition.score }}
+
+                    <small>
+                        /100
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="score-text">
+
+
+                <h3>
+                    Health Score
+                </h3>
+
+
+                {% if nutrition.score|int >= 80 %}
+
+                    <p class="excellent">
+                        Excellent Choice ❤️
+                    </p>
+
+
+                {% elif nutrition.score|int >= 60 %}
+
+                    <p class="good">
+                        Good Choice 👍
+                    </p>
+
+
+                {% else %}
+
+                    <p class="poor">
+                        Consider Healthier Options 🌱
+                    </p>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- NUTRITION DASHBOARD -->
+
+
+<h2 class="dashboard-title">
+
+🥗 Nutrition Dashboard
+
+</h2>
+
+
+
+<div class="nutrition-grid">
+
+
+
+<div class="nutrition-card">
+
+<div class="icon">
+🔥
+</div>
+
+<h3>
+Calories
+</h3>
+
+<strong>
+{{ nutrition.calories }}
+</strong>
+
+<p>
+Energy
+</p>
+
+</div>
+
+
+
+
+
+
+<div class="nutrition-card">
+
+<div class="icon">
+💪
+</div>
+
+<h3>
+Protein
+</h3>
+
+<strong>
+{{ nutrition.protein }}
+</strong>
+
+<p>
+Muscle Support
+</p>
+
+</div>
+
+
+
+
+
+
+
+<div class="nutrition-card">
+
+<div class="icon">
+🍞
+</div>
+
+<h3>
+Carbs
+</h3>
+
+<strong>
+{{ nutrition.carbs }}
+</strong>
+
+<p>
+Fuel Source
+</p>
+
+</div>
+
+
+
+
+
+
+
+<div class="nutrition-card">
+
+<div class="icon">
+🥑
+</div>
+
+<h3>
+Fat
+</h3>
+
+<strong>
+{{ nutrition.fat }}
+</strong>
+
+<p>
+Healthy Fats
+</p>
+
+</div>
+
+
+
+
+
+
+
+<div class="nutrition-card">
+
+<div class="icon">
+🌱
+</div>
+
+<h3>
+Fiber
+</h3>
+
+<strong>
+{{ nutrition.fiber }}
+</strong>
+
+<p>
+Digestive Health
+</p>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- MACRO BREAKDOWN -->
+
+
+<section class="macro-section">
+
+
+<h2>
+📊 Nutrition Breakdown
+</h2>
+
+
+
+<div class="macro">
+
+
+<label>
+💪 Protein
+</label>
+
+
+<div class="progress">
+
+<div 
+class="bar"
+style="width: {{ nutrition.protein|int * 3 }}%">
+</div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="macro">
+
+
+<label>
+🍞 Carbohydrates
+</label>
+
+
+<div class="progress">
+
+<div 
+class="bar"
+style="width: {{ nutrition.carbs|int * 2 }}%">
+</div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="macro">
+
+
+<label>
+🌱 Fiber
+</label>
+
+
+<div class="progress">
+
+<div 
+class="bar"
+style="width: {{ nutrition.fiber|int * 8 }}%">
+</div>
+
+</div>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- HEALTH INSIGHTS -->
+
+
+<div class="insight-grid">
+
+
+
+
+
+<div class="info-card">
+
+
+<h2>
+💡 Health Benefits
+</h2>
+
+
+
+<ul>
+
+
+{% for item in nutrition.benefits %}
+
+<li>
+{{ item }}
+</li>
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="info-card">
+
+
+<h2>
+👨‍🍳 Preparation Tips
+</h2>
+
+
+
+<ul>
+
+
+{% for item in nutrition.prep %}
+
+<li>
+{{ item }}
+</li>
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- RECOMMENDATIONS -->
+
+
+<div class="recommendation-section">
+
+
+<h2>
+⭐ Smart Recommendations
+</h2>
+
+
+
+<div class="recommendation-grid">
+
+
+
+
+
+<div class="info-card">
+
+
+<h3>
+🍽 Meal Ideas
+</h3>
+
+
+<ul>
+
+
+{% for item in nutrition.meal_ideas %}
+
+
+<li>
+{{ item }}
+</li>
+
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="info-card">
+
+
+<h3>
+🥗 Healthier Choices
+</h3>
+
+
+<ul>
+
+
+{% for item in nutrition.recommendations %}
+
+
+<li>
+{{ item }}
+</li>
+
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- BUTTONS -->
+
+
+<div class="result-actions">
+
+
+<a 
+href="/alternative/{{ food }}"
+class="btn">
+
+🔄 Generate Healthy Alternative
+
+</a>
+
+
+
+<a 
+href="/"
+class="secondary-btn">
+
+🔍 Analyze Another Food
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+</section>
+
+
+{% endblock %}

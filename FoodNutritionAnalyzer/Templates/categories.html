@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+NutriSmart | Food Library
+</title>
+
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+
+</head>
+
+
+
+<body>
+
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+
+<div class="logo">
+
+🥗 NutriSmart
+
+</div>
+
+
+
+<div class="nav-links">
+
+
+<a href="/">
+Home
+</a>
+
+
+<a href="/categories">
+Food Library
+</a>
+
+
+<a href="/login">
+Login
+</a>
+
+
+
+</div>
+
+
+</nav>
+
+
+
+
+
+
+
+
+<!-- HERO -->
+
+
+<section class="library-hero">
+
+
+<h1>
+
+Explore Food Library
+
+</h1>
+
+
+<p>
+
+Discover nutrition information for everyday foods.
+
+</p>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<div class="container">
+
+
+
+
+
+{% for category, items in categories.items() %}
+
+
+
+
+<section class="category-card">
+
+
+
+<h2>
+
+{{ category }}
+
+</h2>
+
+
+
+<p class="category-description">
+
+Explore {{ category.lower() }} and learn about their nutritional value.
+
+</p>
+
+
+
+
+
+<div class="food-grid">
+
+
+
+
+
+{% for food in items %}
+
+
+
+
+
+<a href="/result/{{ food }}" class="food-card">
+
+
+
+<img
+
+src="/static/images/{{ food }}.jpg"
+
+alt="{{ food }}"
+
+onerror="this.src='/static/images/healthy_food.jpg'"
+
+/>
+
+
+
+
+
+<h3>
+
+{{ food.title() }}
+
+</h3>
+
+
+
+<span>
+
+View Nutrition →
+
+</span>
+
+
+
+
+</a>
+
+
+
+
+
+{% endfor %}
+
+
+
+
+
+</div>
+
+
+
+
+</section>
+
+
+
+
+
+{% endfor %}
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- CTA -->
+
+
+<section class="library-cta">
+
+
+<h1>
+
+Ready to understand your food?
+
+</h1>
+
+
+<p>
+
+Analyze any meal and discover healthier choices.
+
+</p>
+
+
+
+<a href="/" class="btn">
+
+Check Nutrition 🥗
+
+</a>
+
+
+</section>
+
+
+
+
+
+
+
+
+<footer>
+
+
+<p>
+
+© 2026 NutriSmart | Smart Eating Made Simple
+
+</p>
+
+
+</footer>
+
+
+
+
+
+
+</body>
+
+
+</html>

@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+
+<div class="profile-container">
+
+
+    <!-- Profile Header -->
+
+    <div class="profile-header">
+
+
+        <img 
+        src="{{ user.profile_image }}" 
+        class="profile-picture">
+
+
+        <div class="profile-info">
+
+
+            <h1>
+                {{ user.username }}
+            </h1>
+
+
+            <h3>
+                🥗 Food Creator
+            </h3>
+
+
+            <p>
+                {{ user.bio }}
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+    <!-- Profile Statistics -->
+
+
+    <div class="profile-stats">
+
+
+        <div>
+
+            <strong>
+                {{ user.followers }}
+            </strong>
+
+            <span>
+                Followers
+            </span>
+
+        </div>
+
+
+
+        <div>
+
+            <strong>
+                {{ user.following }}
+            </strong>
+
+            <span>
+                Following
+            </span>
+
+        </div>
+
+
+
+
+        <div>
+
+            <strong>
+                {{ user.posts|length }}
+            </strong>
+
+            <span>
+                Meals
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+
+
+    <!-- Buttons -->
+
+
+    <div class="profile-buttons">
+
+
+       <a href="/create_post">
+
+<button>
++ Create Meal Post
+</button>
+
+</a>
+
+
+
+        <a href="/logout">
+
+            Logout
+
+        </a>
+
+
+    </div>
+
+
+
+
+
+
+
+
+    <!-- Meals Section -->
+
+
+    <div class="meal-section">
+
+
+        <h2>
+            🍽 My Meals
+        </h2>
+
+
+
+        {% if user.posts|length == 0 %}
+
+
+            <div class="empty-profile">
+
+
+                <h3>
+                    No meals posted yet
+                </h3>
+
+
+                <p>
+                    Start sharing your healthy creations with the NutriSmart community!
+                </p>
+
+
+            </div>
+
+
+
+        {% endif %}
+
+
+
+
+
+        <div class="meal-grid">
+
+
+        {% for post in user.posts %}
+
+
+
+            <div class="meal-card">
+
+
+                <img src="{{ post.image }}">
+
+
+                <h3>
+                    {{ post.name }}
+                </h3>
+
+
+            </div>
+
+
+
+        {% endfor %}
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+</div>
+
+
+
+{% endblock %}
