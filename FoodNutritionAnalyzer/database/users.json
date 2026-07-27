@@ -8,5 +8,13 @@
         "followers": 0,
         "following": 0,
         "posts": []
+    },
+    {
+        "username": "test",
+        "email": "cmeleady2026@gmail.com",
+        "password": "1234",
+        "bio": "Food lover",
+        "profile_image": "/static/images/default_profile.png",
+        "posts": []
     }
 ]

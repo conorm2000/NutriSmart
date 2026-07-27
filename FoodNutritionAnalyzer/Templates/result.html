@@ -2,8 +2,11 @@
 
 
 {% block title %}
-NutriSmart - Nutrition Results
+
+NutriSmart | Nutrition Results
+
 {% endblock %}
+
 
 
 
@@ -13,99 +16,113 @@ NutriSmart - Nutrition Results
 <section class="result-page">
 
 
-<!-- FOOD HEADER -->
+
+
+
+<!-- ==========================
+     FOOD HEADER
+========================== -->
+
 
 <div class="result-hero">
 
 
-    <div class="food-image-container">
 
-        <img 
-        src="{{ nutrition.image }}"
-        class="result-food-image">
-
-    </div>
+<div class="food-image-container">
 
 
-
-    <div class="result-title">
-
-
-        <h1>
-            {{ nutrition.name }}
-        </h1>
+<img 
+src="{{ nutrition.image }}"
+class="result-food-image">
 
 
-        <p>
-            Nutrition Overview
-        </p>
+</div>
 
 
 
-        <!-- HEALTH SCORE -->
 
 
-        <div class="score-container">
+<div class="result-info">
 
 
-            <div class="score-circle"
-            style="--score: {{ nutrition.score }}%">
+<h1>
+
+{{ nutrition.name }}
+
+</h1>
 
 
-                <div class="score-number">
+<p>
 
-                    {{ nutrition.score }}
+Nutrition Analysis
 
-                    <small>
-                        /100
-                    </small>
-
-                </div>
-
-
-            </div>
+</p>
 
 
 
-            <div class="score-text">
 
 
-                <h3>
-                    Health Score
-                </h3>
+<div class="health-score">
 
 
-                {% if nutrition.score|int >= 80 %}
-
-                    <p class="excellent">
-                        Excellent Choice ❤️
-                    </p>
+<h3>
+❤️ Health Score
+</h3>
 
 
-                {% elif nutrition.score|int >= 60 %}
 
-                    <p class="good">
-                        Good Choice 👍
-                    </p>
+<div class="score-circle">
 
 
-                {% else %}
+<span>
 
-                    <p class="poor">
-                        Consider Healthier Options 🌱
-                    </p>
+{{ nutrition.score }}
 
-
-                {% endif %}
+</span>
 
 
-            </div>
+<small>
+
+/100
+
+</small>
 
 
-        </div>
+</div>
 
 
-    </div>
+
+{% if nutrition.score >= 80 %}
+
+<h3 class="excellent">
+Excellent Choice 🌱
+</h3>
+
+
+{% elif nutrition.score >= 60 %}
+
+
+<h3 class="good">
+Good Choice 👍
+</h3>
+
+
+{% else %}
+
+
+<h3 class="poor">
+Consider Alternatives
+</h3>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
 
 
 </div>
@@ -116,7 +133,11 @@ NutriSmart - Nutrition Results
 
 
 
-<!-- NUTRITION DASHBOARD -->
+
+
+<!-- ==========================
+     NUTRITION CARDS
+========================== -->
 
 
 <h2 class="dashboard-title">
@@ -127,23 +148,29 @@ NutriSmart - Nutrition Results
 
 
 
+
+
 <div class="nutrition-grid">
+
+
 
 
 
 <div class="nutrition-card">
 
-<div class="icon">
+<h2>
 🔥
-</div>
+</h2>
 
 <h3>
 Calories
 </h3>
 
+
 <strong>
 {{ nutrition.calories }}
 </strong>
+
 
 <p>
 Energy
@@ -156,19 +183,24 @@ Energy
 
 
 
+
+
 <div class="nutrition-card">
 
-<div class="icon">
+<h2>
 💪
-</div>
+</h2>
+
 
 <h3>
 Protein
 </h3>
 
+
 <strong>
-{{ nutrition.protein }}
+{{ nutrition.protein }}g
 </strong>
+
 
 <p>
 Muscle Support
@@ -184,17 +216,20 @@ Muscle Support
 
 <div class="nutrition-card">
 
-<div class="icon">
+<h2>
 🍞
-</div>
+</h2>
+
 
 <h3>
 Carbs
 </h3>
 
+
 <strong>
-{{ nutrition.carbs }}
+{{ nutrition.carbs }}g
 </strong>
+
 
 <p>
 Fuel Source
@@ -210,17 +245,20 @@ Fuel Source
 
 <div class="nutrition-card">
 
-<div class="icon">
+<h2>
 🥑
-</div>
+</h2>
+
 
 <h3>
 Fat
 </h3>
 
+
 <strong>
-{{ nutrition.fat }}
+{{ nutrition.fat }}g
 </strong>
+
 
 <p>
 Healthy Fats
@@ -234,19 +272,23 @@ Healthy Fats
 
 
 
+
 <div class="nutrition-card">
 
-<div class="icon">
+<h2>
 🌱
-</div>
+</h2>
+
 
 <h3>
 Fiber
 </h3>
 
+
 <strong>
-{{ nutrition.fiber }}
+{{ nutrition.fiber }}g
 </strong>
+
 
 <p>
 Digestive Health
@@ -256,6 +298,8 @@ Digestive Health
 
 
 
+
+
 </div>
 
 
@@ -265,37 +309,56 @@ Digestive Health
 
 
 
-<!-- MACRO BREAKDOWN -->
+
+<!-- ==========================
+     NUTRITION BREAKDOWN
+========================== -->
 
 
-<section class="macro-section">
+<div class="macro-section">
 
 
 <h2>
+
 📊 Nutrition Breakdown
+
 </h2>
 
 
 
+
+
 <div class="macro">
 
 
 <label>
+
 💪 Protein
+
+<span>
+{{ nutrition.protein }}g
+</span>
+
 </label>
+
 
 
 <div class="progress">
 
-<div 
-class="bar"
-style="width: {{ nutrition.protein|int * 3 }}%">
-</div>
+
+<div class="bar protein"
+
+style="width: {{ nutrition.protein|int * 3 }}%;">
 
 </div>
 
 
 </div>
+
+
+
+</div>
+
 
 
 
@@ -306,21 +369,34 @@ style="width: {{ nutrition.protein|int * 3 }}%">
 
 
 <label>
+
 🍞 Carbohydrates
+
+<span>
+{{ nutrition.carbs }}g
+</span>
+
 </label>
+
+
 
 
 <div class="progress">
 
-<div 
-class="bar"
-style="width: {{ nutrition.carbs|int * 2 }}%">
-</div>
+
+<div class="bar carbs"
+
+style="width: {{ nutrition.carbs|int * 2 }}%;">
 
 </div>
 
 
 </div>
+
+
+
+</div>
+
 
 
 
@@ -331,16 +407,24 @@ style="width: {{ nutrition.carbs|int * 2 }}%">
 
 
 <label>
+
 🌱 Fiber
+
+<span>
+{{ nutrition.fiber }}g
+</span>
+
 </label>
+
+
 
 
 <div class="progress">
 
-<div 
-class="bar"
-style="width: {{ nutrition.fiber|int * 8 }}%">
-</div>
+
+<div class="bar fiber"
+
+style="width: {{ nutrition.fiber|int * 8 }}%;">
 
 </div>
 
@@ -349,7 +433,49 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 
 
 
-</section>
+</div>
+
+
+
+
+
+
+
+<div class="macro">
+
+
+<label>
+
+🥑 Fat
+
+<span>
+{{ nutrition.fat }}g
+</span>
+
+</label>
+
+
+
+<div class="progress">
+
+
+<div class="bar fat"
+
+style="width: {{ nutrition.fat|int * 4 }}%;">
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+</div>
 
 
 
@@ -359,7 +485,9 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 
 
 
-<!-- HEALTH INSIGHTS -->
+<!-- ==========================
+     HEALTH INSIGHTS
+========================== -->
 
 
 <div class="insight-grid">
@@ -376,15 +504,18 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 </h2>
 
 
-
 <ul>
 
 
 {% for item in nutrition.benefits %}
 
+
 <li>
+
 {{ item }}
+
 </li>
+
 
 {% endfor %}
 
@@ -392,7 +523,9 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 </ul>
 
 
+
 </div>
+
 
 
 
@@ -408,15 +541,18 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 </h2>
 
 
-
 <ul>
 
 
 {% for item in nutrition.prep %}
 
+
 <li>
+
 {{ item }}
+
 </li>
+
 
 {% endfor %}
 
@@ -424,10 +560,6 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 </ul>
 
 
-</div>
-
-
-
 
 </div>
 
@@ -436,18 +568,30 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 
 
 
+</div>
 
 
 
-<!-- RECOMMENDATIONS -->
+
+
+
+
+
+
+<!-- ==========================
+     RECOMMENDATIONS
+========================== -->
 
 
 <div class="recommendation-section">
 
 
 <h2>
+
 ⭐ Smart Recommendations
+
 </h2>
+
 
 
 
@@ -465,6 +609,7 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 </h3>
 
 
+
 <ul>
 
 
@@ -472,7 +617,9 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 
 
 <li>
+
 {{ item }}
+
 </li>
 
 
@@ -480,6 +627,7 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 
 
 </ul>
+
 
 
 </div>
@@ -499,6 +647,7 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 </h3>
 
 
+
 <ul>
 
 
@@ -506,7 +655,9 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 
 
 <li>
+
 {{ item }}
+
 </li>
 
 
@@ -516,12 +667,6 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 </ul>
 
 
-</div>
-
-
-
-</div>
-
 
 </div>
 
@@ -530,28 +675,37 @@ style="width: {{ nutrition.fiber|int * 8 }}%">
 
 
 
+</div>
+
+
+</div>
 
 
 
-<!-- BUTTONS -->
+
+
+
+
+
+
+<!-- ==========================
+     BUTTONS
+========================== -->
 
 
 <div class="result-actions">
 
 
-<a 
-href="/alternative/{{ food }}"
-class="btn">
+<a href="/alternative/{{ food }}" class="btn">
 
-🔄 Generate Healthy Alternative
+🔄 Healthy Alternative
 
 </a>
 
 
 
-<a 
-href="/"
-class="secondary-btn">
+
+<a href="/" class="secondary-btn">
 
 🔍 Analyze Another Food
 
@@ -565,7 +719,10 @@ class="secondary-btn">
 
 
 
+
+
 </section>
+
 
 
 {% endblock %}

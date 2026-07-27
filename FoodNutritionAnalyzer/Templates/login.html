@@ -1,77 +1,158 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-
-<title>
-NutriSmart Login
-</title>
-
-</head>
+{% extends "base.html" %}
 
 
-<body>
+{% block title %}
+
+NutriSmart | Login
+
+{% endblock %}
+
+
+
+
+
+{% block content %}
+
+
+<section class="login-page">
+
+
+
+<div class="login-card">
+
+
+
+<div class="login-logo">
+
+🥗
+
+</div>
+
+
 
 
 <h1>
-Login to NutriSmart
+
+Welcome Back
+
 </h1>
+
+
+<p>
+
+Login to your NutriSmart health dashboard
+
+</p>
+
+
+
+
 
 
 
 <form method="POST">
 
 
+
 <label>
+
 Username
+
 </label>
 
-<br>
 
-<input
+<div class="input-box">
+
+<span>
+👤
+</span>
+
+
+<input 
 type="text"
 name="username"
-placeholder="Username"
+placeholder="Enter username"
 required>
 
+</div>
 
-<br><br>
+
+
+
 
 
 <label>
+
 Password
+
 </label>
 
-<br>
 
-<input
+<div class="input-box">
+
+<span>
+🔒
+</span>
+
+
+<input 
 type="password"
 name="password"
-placeholder="Password"
+placeholder="Enter password"
 required>
 
+</div>
 
-<br><br>
 
 
-<button type="submit">
-Login
+
+
+
+
+<button class="login-btn">
+
+Login 🚀
+
 </button>
+
 
 
 </form>
 
 
 
-<br>
+
+
+
+<div class="login-footer">
+
+
+<p>
+
+Don't have an account?
+
+</p>
 
 
 <a href="/register">
+
 Create Account
+
 </a>
 
 
-</body>
+</div>
 
 
-</html>
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+{% endblock %}

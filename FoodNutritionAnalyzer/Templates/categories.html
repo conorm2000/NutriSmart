@@ -1,93 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
 
-<meta charset="UTF-8">
+{% block title %}
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>
 NutriSmart | Food Library
-</title>
 
-
-<link rel="stylesheet" href="/static/css/style.css">
-
-
-</head>
-
-
-
-<body>
-
-
-
-<!-- NAVBAR -->
-
-<nav class="navbar">
-
-
-<div class="logo">
-
-🥗 NutriSmart
-
-</div>
-
-
-
-<div class="nav-links">
-
-
-<a href="/">
-Home
-</a>
-
-
-<a href="/categories">
-Food Library
-</a>
-
-
-<a href="/login">
-Login
-</a>
-
-
-
-</div>
-
-
-</nav>
+{% endblock %}
 
 
 
 
+{% block content %}
 
+
+
+<section class="library-page">
 
 
 
 <!-- HERO -->
 
-
-<section class="library-hero">
+<div class="library-hero">
 
 
 <h1>
 
-Explore Food Library
+📚 NutriSmart Food Library
 
 </h1>
 
 
 <p>
 
-Discover nutrition information for everyday foods.
+Explore nutrition information, discover healthy foods,
+and make smarter eating choices.
 
 </p>
 
 
-</section>
+</div>
 
 
 
@@ -96,10 +47,20 @@ Discover nutrition information for everyday foods.
 
 
 
+<!-- CATEGORY SECTION -->
 
-<div class="container">
+
+<h2 class="library-title">
+
+🥗 Explore Food Categories
+
+</h2>
 
 
+
+
+
+<div class="category-grid">
 
 
 
@@ -107,8 +68,40 @@ Discover nutrition information for everyday foods.
 
 
 
+<div class="category-card">
 
-<section class="category-card">
+
+
+<div class="category-icon">
+
+
+{% if category == "Fruit" %}
+
+🍎
+
+{% elif category == "Protein" %}
+
+🥩
+
+{% elif category == "Vegetable" %}
+
+🥦
+
+{% elif category == "Carbohydrate" %}
+
+🍞
+
+{% else %}
+
+🥗
+
+{% endif %}
+
+
+
+</div>
+
+
 
 
 
@@ -120,9 +113,9 @@ Discover nutrition information for everyday foods.
 
 
 
-<p class="category-description">
+<p>
 
-Explore {{ category.lower() }} and learn about their nutritional value.
+{{ items|length }} foods available
 
 </p>
 
@@ -130,60 +123,23 @@ Explore {{ category.lower() }} and learn about their nutritional value.
 
 
 
-<div class="food-grid">
+<div class="food-list">
 
 
+{% for food in items[:5] %}
 
 
-
-{% for food in items %}
-
-
-
-
-
-<a href="/result/{{ food }}" class="food-card">
-
-
-
-<img
-
-src="/static/images/{{ food }}.jpg"
-
-alt="{{ food }}"
-
-onerror="this.src='/static/images/healthy_food.jpg'"
-
-/>
-
-
-
-
-
-<h3>
+<a href="/result/{{ food }}">
 
 {{ food.title() }}
 
-</h3>
-
-
-
-<span>
-
-View Nutrition →
-
-</span>
-
-
-
-
 </a>
 
 
-
-
-
 {% endfor %}
+
+
+</div>
 
 
 
@@ -193,16 +149,7 @@ View Nutrition →
 
 
 
-
-</section>
-
-
-
-
-
 {% endfor %}
-
-
 
 
 
@@ -214,61 +161,99 @@ View Nutrition →
 
 
 
-<!-- CTA -->
 
 
-<section class="library-cta">
+<!-- FEATURE SECTION -->
 
 
-<h1>
+<div class="library-info">
 
-Ready to understand your food?
 
-</h1>
+
+<div>
+
+
+<h2>
+🔍 Analyze Any Food
+</h2>
 
 
 <p>
 
-Analyze any meal and discover healthier choices.
+Search foods to view calories, protein, carbs, fats,
+health score, and recommendations.
 
 </p>
 
 
+</div>
 
-<a href="/" class="btn">
 
-Check Nutrition 🥗
+
+
+
+
+
+<div>
+
+
+<h2>
+❤️ Make Better Choices
+</h2>
+
+
+<p>
+
+Compare nutrition information and discover healthier alternatives.
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div>
+
+
+<h2>
+💪 Build Healthy Habits
+</h2>
+
+
+<p>
+
+Use NutriSmart tools to support your wellness journey.
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+<a href="/" class="secondary-btn">
+
+⬅ Analyze Food
 
 </a>
+
+
 
 
 </section>
 
 
 
-
-
-
-
-
-<footer>
-
-
-<p>
-
-© 2026 NutriSmart | Smart Eating Made Simple
-
-</p>
-
-
-</footer>
-
-
-
-
-
-
-</body>
-
-
-</html>
+{% endblock %}

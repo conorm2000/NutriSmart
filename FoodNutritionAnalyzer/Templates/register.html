@@ -1,34 +1,192 @@
 {% extends "base.html" %}
 
+
 {% block title %}
-NutriSmart AI - Register
+
+NutriSmart | Create Account
+
 {% endblock %}
 
+
+
+
 {% block content %}
-<section class="auth-card">
-  <h2>Register</h2>
-  <form action="{{ url_for('register') }}" method="post">
-    <label>
-      Username
-      <input type="text" name="username" required>
-    </label>
 
-    <label>
-      Email
-      <input type="email" name="email" required>
-    </label>
 
-    <label>
-      Password
-      <input type="password" name="password" required>
-    </label>
+<section class="register-page">
 
-    <button type="submit">Create account</button>
-  </form>
 
-  <p class="auth-footer">
-    Already registered?
-    <a href="{{ url_for('login') }}">Login here</a>.
-  </p>
+
+<div class="register-card">
+
+
+
+<div class="register-logo">
+
+🥗
+
+</div>
+
+
+
+
+<h1>
+
+Create Account
+
+</h1>
+
+
+<p>
+
+Join NutriSmart and start your health journey.
+
+</p>
+
+
+
+
+
+
+<form method="POST">
+
+
+
+
+
+<label>
+
+Username
+
+</label>
+
+
+<div class="input-box">
+
+<span>
+👤
+</span>
+
+
+<input 
+type="text"
+name="username"
+placeholder="Choose a username"
+required>
+
+</div>
+
+
+
+
+
+
+
+
+<label>
+
+Email
+
+</label>
+
+
+<div class="input-box">
+
+<span>
+📧
+</span>
+
+
+<input 
+type="email"
+name="email"
+placeholder="Enter email address"
+required>
+
+</div>
+
+
+
+
+
+
+
+
+<label>
+
+Password
+
+</label>
+
+
+<div class="input-box">
+
+<span>
+🔒
+</span>
+
+
+<input 
+type="password"
+name="password"
+placeholder="Create password"
+required>
+
+</div>
+
+
+
+
+
+
+
+<button class="register-btn">
+
+Create Account 🚀
+
+</button>
+
+
+
+</form>
+
+
+
+
+
+
+
+<div class="register-footer">
+
+
+<p>
+
+Already have an account?
+
+</p>
+
+
+<a href="/login">
+
+Login Here
+
+</a>
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
 </section>
+
+
+
+
 {% endblock %}

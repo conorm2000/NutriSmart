@@ -718,6 +718,60 @@ def bmi():
         category=category,
         advice=advice
     )
+# ==========================
+# DAILY CALORIE CALCULATOR
+# ==========================
+
+@app.route("/calories", methods=["GET", "POST"])
+def calories():
+
+    results = None
+
+    if request.method == "POST":
+
+        try:
+
+            age = int(request.form["age"])
+            gender = request.form["gender"]
+
+            feet = float(request.form["feet"])
+            inches = float(request.form["inches"])
+
+            weight_lbs = float(request.form["weight"])
+
+            activity = float(request.form["activity"])
+
+
+            # Convert to metric
+            height_cm = ((feet * 12) + inches) * 2.54
+            weight_kg = weight_lbs * 0.453592
+
+
+            # Mifflin-St Jeor Equation
+            if gender == "male":
+                bmr = (10 * weight_kg) + (6.25 * height_cm) - (5 * age) + 5
+            else:
+                bmr = (10 * weight_kg) + (6.25 * height_cm) - (5 * age) - 161
+
+
+            maintain = round(bmr * activity)
+            lose = round(maintain - 500)
+            gain = round(maintain + 500)
+
+            results = {
+                "bmr": round(bmr),
+                "maintain": maintain,
+                "lose": lose,
+                "gain": gain
+            }
+
+        except Exception as e:
+            print(e)
+
+    return render_template(
+        "calories.html",
+        results=results
+    )
 if __name__ == "__main__":
 
 
